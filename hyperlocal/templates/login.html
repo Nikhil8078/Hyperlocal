@@ -1,0 +1,68 @@
+
+<html>
+  <body>
+     <head>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; margin-top: 0; }
+    label { display: block; margin: 12px 0 4px; font-size: 14px; }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    p { text-align: center; font-size: 14px; }
+  </style>
+</head>
+ <div class="container">
+  <h1> LOGIN</h2>
+
+     {% if messages %}
+      {% for message in messages %}
+        <p class="msg {{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+     <form action="{% url 'login' %}" method="post">
+      {% csrf_token %}
+    <label> Enter the Username</label>
+    <input type="text" name="username" required>
+    <label> Password</label>
+    <input type="password" name="password"  required>
+    <button type="submit">Login</button>
+    </form>
+      Don't have an account <a href="{% url 'register' %}">Register</a></p>
+    </body>
+    </div>
+</html>

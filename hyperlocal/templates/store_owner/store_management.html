@@ -1,0 +1,25 @@
+<h1>Store Management</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Store name: <input type="text" name="store_name"></p>
+
+    <p>Category:
+        <select name="category">
+            <option value="stationery">Stationery</option>
+        </select>
+    </p>
+
+    <p>Description: <textarea name="description"></textarea></p>
+
+    <p>Address: <textarea name="address"></textarea></p>
+
+
+
+    <p>Phone: <input type="text" name="phone"></p>
+    <p>Email: <input type="email" name="email"></p>
+
+    <button type="submit">Add store</button>
+</form>
+
