@@ -1,5 +1,36 @@
-<h1>Welcome, {{ user.username }}</h1>
-<p>You are logged in.</p>
+<h1>Customer Dashboard</h1>
+
+<p>Welcome, {{ user.username }}</p>
+
+<h3>Browse</h3>
+
+    <li><a href="{% url 'customer_store_list' %}">Nearby stores</a></li>
+    <li><a href="{% url 'customer_products' %}">Browse products</a></li>
+
+
+<form method="GET">
+    <p>
+        Search: <input type="text" name="search" placeholder="Store or product name">
+        Category:
+        <select name="category">
+            <option value="">All</option>
+            <option value="stationery">Stationery</option>
+        </select>
+        <button type="submit">Search</button>
+    </p>
+</form>
+
+<h3>Shopping</h3>
+
+    <li><a href="#">My cart</a> </li>
+    <li><a href="#">Checkout</a></li>
+    <li><a href="#">My orders</a></li>
+
+
+<h3>Account</h3>
+
+    <li><a href="{% url 'profile' %}">My profile</a></li>
+
 
 <form method="POST" action="{% url 'logout' %}">
     {% csrf_token %}

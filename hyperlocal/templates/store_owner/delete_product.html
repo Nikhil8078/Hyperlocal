@@ -1,0 +1,20 @@
+<h1>Delete Product</h1>
+<a href="{% url 'product_list' %}">Back to products</a>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Select product:
+        <select name="product_id" required>
+            <option value="">-- Select a product --</option>
+            <option value="1">Blue Pen - Reynolds</option>
+            <option value="2">Notebook - Classmate</option>
+            <option value="3">Pencil - Apsara</option>
+        </select>
+    </p>
+
+    <p>Are you sure you want to delete the selected product?</p>
+
+    <button type="submit">Yes, delete</button>
+    <a href="{% url 'product_list' %}">Cancel</a>
+</form>

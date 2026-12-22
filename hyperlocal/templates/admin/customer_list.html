@@ -1,0 +1,48 @@
+<h1>Admin - Customers</h1>
+<a href="{% url 'admin_dashboard' %}">Back to dashboard</a>
+
+<form method="GET">
+    <p>
+        Search: <input type="text" name="search" placeholder="Name, username or email">
+        <button type="submit">Search</button>
+    </p>
+</form>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>No.</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Joined</th>
+        <th>Orders</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>customer1</td>
+        <td>customer1@gmail.com</td>
+        <td>15 Dec 2026</td>
+        <td>3</td>
+        <td>
+            <form method="POST" onsubmit="return confirm('Delete customer1?');">
+                {% csrf_token %}
+                <input type="hidden" name="customer_id" value="1">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>customer2</td>
+        <td>customer2@gmail.com</td>
+        <td>18 Dec 2026</td>
+        <td>0</td>
+        <td>
+            <form method="POST" onsubmit="return confirm('Delete customer2?');">
+                {% csrf_token %}
+                <input type="hidden" name="customer_id" value="2">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>

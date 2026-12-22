@@ -1,0 +1,56 @@
+<h1>Admin Dashboard</h1>
+
+<p>Welcome, {{ user.username }}</p>
+
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+<h3>Summary</h3>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Total stores</th>
+        <th>Pending approval</th>
+        <th>Approved</th>
+        <th>Customers</th>
+        <th>Orders</th>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>3</td>
+        <td>4</td>
+        <td>25</td>
+        <td>12</td>
+    </tr>
+</table>
+
+<h3>Quick actions</h3>
+<a href="{% url 'admin_stores' %}"><button>Approve stores</button></a>
+<a href="#"><button>Manage categories</button></a>
+<a href="#"><button>Manage users</button></a>
+<a href="#"><button>Orders and payments</button></a>
+
+<h3>Pending stores</h3>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Store</th>
+        <th>Owner</th>
+        <th>Category</th>
+        <th>Address</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>Sample Stationery</td>
+        <td>owner1</td>
+        <td>Stationery</td>
+        <td>Aluva, Kerala</td>
+        <td>
+            <form method="POST" action="{% url 'admin_stores' %}">
+                {% csrf_token %}
+                <button type="submit" name="action" value="approve">Approve</button>
+                <button type="submit" name="action" value="reject">Reject</button>
+            </form>
+        </td>
+    </tr>
+</table>

@@ -15,7 +15,7 @@ def login(request):
         User = authenticate(request,username=username,password=password)
         if User is not None:
             auth_login(request, User)
-            return redirect('dashboard')
+            return redirect('customer/dashboard')
         messages.error(request, 'Invalid username or password.')
         return redirect('login')
     
@@ -65,13 +65,25 @@ def logout(request):
     auth_logout(request)
     return redirect('login')
 
-def dashboard(request):
+def customer_dashboard(request):
     return render(request, "customer/dashboard.html")
 
 
+def owner_dashboard(request):
+    return render(request, "store_owner/dashboard.html")
+
+def admin_dashboard(request):
+    return render(request,"admin/dashboard.html")
+
+def admin_customers(request):
+    return render(request, "admin/customer_list.html")
+
+def profile(request):
+    return render(request,"profile.html")
 
 
 
-def admin_stores(request):
-    return render(request, "admin/admin_store.html")
+
+
+
 

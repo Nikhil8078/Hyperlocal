@@ -1,23 +1,27 @@
-<h1>Nearby Stores</h1>
+<!DOCTYPE html>
+<html>
+<body>
 
-<p>
-    Category:
-    <select>
-        <option>All</option>
-        <option>Stationery</option>
-    </select>
-    <button>Find stores</button>
-</p>
+    <h1>Hyperlocal Marketplace</h1>
 
-<table border="1" cellpadding="8">
-    <tr>
-        <th>Store</th>
-        <th>Category</th>
-        
-    </tr>
-    <tr>
-        <td>Sample Stationery</td>
-        <td>Stationery</td>
-        <td><a href="#">View products</a></td>
-    </tr>
-</table>
+
+    
+
+    <h2>Nearby Stores</h2>
+
+    <p>Location: Aluva, Kerala</p>
+    <div>
+        <h3>City Stationery</h3>
+        <p>Distance: 2.4 km</p>
+        <button>View Store</button>
+    </div>
+
+   
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>

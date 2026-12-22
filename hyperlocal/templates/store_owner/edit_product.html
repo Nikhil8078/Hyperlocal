@@ -1,0 +1,22 @@
+<h1>Edit Product</h1>
+<a href="{% url 'product_list' %}">Back to products</a>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Product name: <input type="text" name="name" value="Blue Pen" required></p>
+
+    <p>Description: <textarea name="description">Blue ball pen</textarea></p>
+
+    <p>Category:
+        <select name="category" required>
+            <option value="stationery" selected>Stationery</option>
+        </select>
+    </p>
+
+    <p>Brand: <input type="text" name="brand" value="Reynolds" required></p>
+    <p>Price: <input type="number" name="price" value="10" step="0.01" min="0" required></p>
+    <p>Quantity: <input type="number" name="quantity" value="50" min="0" required></p>
+
+    <button type="submit">Update product</button>
+</form>

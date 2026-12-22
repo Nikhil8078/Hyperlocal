@@ -1,4 +1,4 @@
-<h1>Store Management</h1>
+<h1>Add Store</h1>
 
 <form method="POST">
     {% csrf_token %}
@@ -16,10 +16,8 @@
     <p>Address: <textarea name="address"></textarea></p>
 
 
-
     <p>Phone: <input type="text" name="phone"></p>
     <p>Email: <input type="email" name="email"></p>
 
-    <button type="submit">Add store</button>
+    <button type="submit">Submit for approval</button>
 </form>
-

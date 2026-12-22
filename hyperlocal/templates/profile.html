@@ -1,0 +1,37 @@
+<h1>My Profile</h1>
+<a href="#">Back to dashboard</a>
+
+<h3>Account details</h3>
+<table border="1" cellpadding="8">
+    <tr><td>Username</td><td>{{ user.username }}</td></tr>
+    <tr><td>Email</td><td>{{ user.email }}</td></tr>
+    <tr><td>Joined</td><td>{{ user.date_joined|date:"d M Y" }}</td></tr>
+    <tr><td>Last login</td><td>{{ user.last_login|date:"d M Y, H:i" }}</td></tr>
+</table>
+
+<h3>Edit profile</h3>
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Username: <input type="text" name="username" value="{{ user.username }}" required></p>
+    <p>Email: <input type="email" name="email" value="{{ user.email }}" required></p>
+
+    <button type="submit" name="action" value="update_profile">Save changes</button>
+</form>
+
+<h3>Change password</h3>
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Current password: <input type="password" name="old_password" required></p>
+    <p>New password: <input type="password" name="new_password" required></p>
+    <p>Confirm new password: <input type="password" name="confirm_password" required></p>
+
+    <button type="submit" name="action" value="change_password">Change password</button>
+</form>
+
+<br>
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>

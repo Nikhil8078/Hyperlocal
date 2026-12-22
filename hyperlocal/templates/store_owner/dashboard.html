@@ -1,0 +1,39 @@
+<h1>Store Owner Dashboard</h1>
+
+<h3>My details</h3>
+<table border="1" cellpadding="8">
+    <tr><td>Username</td><td>{{ user.username }}</td></tr>
+    <tr><td>Email</td><td>{{ user.email }}</td></tr>
+    <tr><td>Role</td><td>Store owner</td></tr>
+</table>
+
+<h3>My store</h3>
+<table border="1" cellpadding="8">
+    <tr><td>Store name</td><td>Sample Stationery</td></tr>
+    <tr><td>Category</td><td>Stationery</td></tr>
+    <tr><td>Address</td><td>Aluva, Kerala</td></tr>
+    <tr><td>Phone</td><td>9876543210</td></tr>
+    <tr><td>Approval status</td><td>Pending</td></tr>
+</table>
+
+<h3>Summary</h3>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Total products</th>
+        <th>In stock</th>
+        <th>Out of stock</th>
+        <th>Orders</th>
+    </tr>
+    <tr>
+        <td>12</td>
+        <td>10</td>
+        <td>2</td>
+        <td>5</td>
+    </tr>
+</table>
+
+
+<form method="POST" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>

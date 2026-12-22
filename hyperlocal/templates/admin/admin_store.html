@@ -1,19 +1,30 @@
-<h1>Admin - Store Approval</h1>
+<h1>Store Approval</h1>
 
-<table border="1" cellpadding="8">
+<table border="3" cellpadding="8">
     <tr>
         <th>Store name</th>
         <th>Owner</th>
+        <th>Category</th>
+        <th>Address</th>
+        <th>Phone</th>
+        <th>Email</th>
         <th>Status</th>
         <th>Action</th>
     </tr>
     <tr>
-        <td>Sample Store</td>
+        <td>Sample Stationery</td>
         <td>owner1</td>
+        <td>Stationery</td>
+        <td>Aluva, Kerala</td>
+        <td>9876543210</td>
+        <td>owner1@gmail.com</td>
         <td>Pending</td>
         <td>
-            <button>Approve</button>
-            <button>Reject</button>
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" name="action" value="approve">Approve</button>
+                <button type="submit" name="action" value="reject">Reject</button>
+            </form>
         </td>
     </tr>
 </table>

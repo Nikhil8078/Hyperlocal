@@ -1,0 +1,86 @@
+<h1>Admin - Product Management</h1>
+<a href="{% url 'dashboard' %}">Back to dashboard</a>
+
+<h3>Add product</h3>
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Store:
+        <select name="store" required>
+            <option value="">-- Select store --</option>
+            <option value="1">Sample Stationery</option>
+            <option value="2">City Books</option>
+        </select>
+    </p>
+
+    <p>Product name: <input type="text" name="name" required></p>
+
+    <p>Description: <textarea name="description"></textarea></p>
+
+    <p>Category:
+        <select name="category" required>
+            <option value="">Select</option>
+            <option value="stationery">Stationery</option>
+        </select>
+    </p>
+
+    <p>Brand: <input type="text" name="brand" required></p>
+    <p>Price: <input type="number" name="price" step="0.01" min="0" required></p>
+    <p>Quantity: <input type="number" name="quantity" min="0" required></p>
+
+    <button type="submit">Add product</button>
+</form>
+
+<h3>All products</h3>
+
+<form method="GET">
+    <p>
+        Store:
+        <select name="store">
+            <option value="">All stores</option>
+            <option value="1">Sample Stationery</option>
+            <option value="2">City Books</option>
+        </select>
+        Search: <input type="text" name="search" placeholder="Product name">
+        <button type="submit">Filter</button>
+    </p>
+</form>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Product</th>
+        <th>Brand</th>
+        <th>Store</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>Blue Pen</td>
+        <td>Reynolds</td>
+        <td>Sample Stationery</td>
+        <td>Stationery</td>
+        <td>10</td>
+        <td>50</td>
+        <td>In stock</td>
+        <td>
+            <a href="#">Edit</a>
+            <a href="#">Delete</a>
+        </td>
+    </tr>
+    <tr>
+        <td>Notebook</td>
+        <td>Classmate</td>
+        <td>City Books</td>
+        <td>Stationery</td>
+        <td>60</td>
+        <td>0</td>
+        <td>Out of stock</td>
+        <td>
+            <a href="#">Edit</a>
+            <a href="#">Delete</a>
+        </td>
+    </tr>
+</table>

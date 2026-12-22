@@ -1,0 +1,50 @@
+<h1>Admin - Category Management</h1>
+<a href="{% url 'dashboard' %}">Back to dashboard</a>
+
+<h3>Add category</h3>
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Category name: <input type="text" name="name" required></p>
+
+    <button type="submit">Add category</button>
+</form>
+
+<h3>All categories</h3>
+
+<form method="GET">
+    <p>
+        Search: <input type="text" name="search" placeholder="Category name">
+        <button type="submit">Search</button>
+    </p>
+</form>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>No.</th>
+        <th>Category</th>
+        <th>Stores</th>
+        <th>Products</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>1</td>
+        <td>Stationery</td>
+        <td>3</td>
+        <td>25</td>
+        <td>
+            <a href="#">Edit</a>
+            <a href="#">Delete</a>
+        </td>
+    </tr>
+    <tr>
+        <td>2</td>
+        <td>Books</td>
+        <td>2</td>
+        <td>14</td>
+        <td>
+            <a href="#">Edit</a>
+            <a href="#">Delete</a>
+        </td>
+    </tr>
+</table>

@@ -40,6 +40,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'hyperlocalapp',
     'authentication',
+    'store_management',
+    'product_management',
+    'inventory_management',
+    
 ]
 
 MIDDLEWARE = [

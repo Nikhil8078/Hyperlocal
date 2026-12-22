@@ -1,0 +1,45 @@
+<h1>Product Management</h1>
+
+<h3>Add product</h3>
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Product name: <input type="text" name="name"></p>
+
+    <p>Description: <textarea name="description"></textarea></p>
+
+    <p>Category:
+        <select name="category">
+            <option value="stationery">Stationery</option>
+        </select>
+    </p>
+
+    <p>Brand: <input type="text" name="brand"></p>
+    <p>Price: <input type="number" name="price" step="0.01"></p>
+    <p>Quantity: <input type="number" name="quantity"></p>
+
+    <button type="submit">Add product</button>
+</form>
+
+<h3>My products</h3>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Name</th>
+        <th>Brand</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>Blue Pen</td>
+        <td>Reynolds</td>
+        <td>Stationery</td>
+        <td>10</td>
+        <td>50</td>
+        <td>
+            <a href="#">Edit</a>
+            <button>Delete</button>
+        </td>
+    </tr>
+</table>

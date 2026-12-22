@@ -1,0 +1,40 @@
+<h1>Inventory Management</h1>
+<a href="#">Back to dashboard</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Product</th>
+        <th>Brand</th>
+        <th>Current quantity</th>
+        <th>Status</th>
+        <th>New quantity</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>Blue Pen</td>
+        <td>Reynolds</td>
+        <td>50</td>
+        <td>In stock</td>
+        <td><input type="number" name="quantity" min="0" value="50" form="f1"></td>
+        <td>
+            <form method="POST" id="f1">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="1">
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    <tr>
+        <td>Notebook</td>
+        <td>Classmate</td>
+        <td>0</td>
+        <td>Out of stock</td>
+        
+            <form method="POST" id="f2">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="2">
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+</table>

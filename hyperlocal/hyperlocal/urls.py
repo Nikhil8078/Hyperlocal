@@ -23,5 +23,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.home, name="home"),
     path('authentication/',include('authentication.urls')),
-    path('store_management/',include('store_management.urls'))
+    path('store_management/',include('store_management.urls')),
+    path('product_management/',include('product_management.urls')),
+    path('inventory_management/',include('inventory_management.urls'))
 ]

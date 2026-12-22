@@ -1,0 +1,46 @@
+<h1>Sample Stationery</h1>
+<a href="{% url 'customer_store_list' %}">Back to stores</a>
+
+<form method="GET">
+    <p>
+        Search: <input type="text" name="search" placeholder="Product name">
+        Category:
+        <select name="category">
+            <option value="">All</option>
+            <option value="stationery">Stationery</option>
+        </select>
+        <button type="submit">Search</button>
+    </p>
+</form>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Product</th>
+        <th>Brand</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td>Blue Pen</td>
+        <td>Reynolds</td>
+        <td>Stationery</td>
+        <td>10</td>
+        <td>In stock</td>
+        <td>
+            <input type="number" value="1" min="1" style="width:50px">
+            <button>Add to cart</button>
+        </td>
+    </tr>
+    <tr>
+        <td>Notebook</td>
+        <td>Classmate</td>
+        <td>Stationery</td>
+        <td>60</td>
+        <td>Out of stock</td>
+        <td><button>See alternatives</button></td>
+    </tr>
+</table>
+
+<p><a href="#">View my cart</a></p>
